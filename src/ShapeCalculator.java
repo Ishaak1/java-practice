@@ -33,10 +33,7 @@
 
 
 
-//Rectangle:
 
-//P = 2(l + w)
-//A = l * w
 
 //Square:
 //P = 4s
@@ -70,11 +67,14 @@ import java.util.Scanner;
 
 public class ShapeCalculator {
 
-    static Scanner scanner = new Scanner(System.in);
-
     public static void main(String[] args) {
 
+        Scanner scanner = new Scanner(System.in);
+        double result = 0;
+        double pi = Math.PI;
+        double r;
         int shape;
+        int calculation;
 
         System.out.printf("""
                 1. Triangle
@@ -89,15 +89,160 @@ public class ShapeCalculator {
                 10. Cylinder
                 
                 """);
+
         System.out.print("Select an option: ");
         shape = scanner.nextInt();
 
-        double result = 0;
+        if (shape == 1) {
 
-        switch (shape) {
+            double a;
+            double b;
+            double c;
 
-            case 1 -> result =  triangle();
-            case 2 -> result = circle();
+            System.out.print("""
+                    Triangle:
+                    
+                    1. Perimeter
+                    2. Area
+                    
+                    """);
+
+            System.out.print("Select parameter: ");
+            calculation = scanner.nextInt();
+
+            while (calculation != 1 && calculation != 2) {
+
+                System.out.print("""
+                    Triangle:
+                    
+                    1. Perimeter
+                    2. Area
+                    
+                    """);
+
+                System.out.print("Select parameter: ");
+                calculation = scanner.nextInt();
+
+            }
+
+            if (calculation == 1) {
+
+                System.out.print("Enter side a: ");
+                a = scanner.nextDouble();
+
+                System.out.print("Enter side b: ");
+                b = scanner.nextDouble();
+
+                System.out.print("Enter side c: ");
+                c = scanner.nextDouble();
+
+                result = a + b + c;
+
+            } else if (calculation == 2) {
+
+                System.out.print("Enter the base: ");
+                a = scanner.nextDouble();
+
+                System.out.print("Enter the height: ");
+                b = scanner.nextDouble();
+
+                result = 0.5 * a * b;
+
+            }
+
+        } else if (shape == 2) {
+                //Circle:
+                //P = 2 π r
+                //A = π r²
+
+            System.out.print("""
+                    Circle:
+                    
+                    1. Perimeter
+                    2. Area
+                    
+                    """);
+
+            System.out.print("Select parameter: ");
+            calculation = scanner.nextInt();
+
+            while (calculation != 1 && calculation != 2) {
+
+                System.out.print("""
+                        Circle:
+                        
+                        1. Perimeter
+                        2. Area
+                        
+                        """);
+
+                System.out.print("Select parameter: ");
+                calculation = scanner.nextInt();
+
+            }
+
+            System.out.print("Enter the radius of the circle: ");
+            r = scanner.nextDouble();
+
+            if (calculation == 1) {
+
+                result = 2 * pi * r;
+
+            } else {
+
+                result = pi * Math.pow(r, 2);
+
+            }
+
+        } else if (shape == 3) {
+
+            //Rectangle:
+            //P = 2(l + w)
+            //A = l * w
+            double l;
+            double w;
+
+            System.out.print("""
+                    Rectangle:
+                    
+                    1. Perimeter
+                    2. Area
+                    
+                    """);
+
+            System.out.print("Select parameter: ");
+            calculation = scanner.nextInt();
+
+            while (calculation != 1 && calculation != 2) {
+
+                System.out.print("""
+                        Rectangle:
+                        
+                        1. Perimeter
+                        2. Area
+                        
+                        """);
+
+                System.out.print("Select parameter: ");
+                calculation = scanner.nextInt();
+
+            }
+
+            System.out.print("Enter the length of the rectangle: ");
+            l = scanner.nextDouble();
+
+            System.out.print("Enter the width of the rectangle: ");
+            w = scanner.nextDouble();
+
+            if (calculation == 1) {
+
+                result = 2 * (l + w);
+
+            } else if (calculation == 2) {
+
+                result = l * w;
+
+            }
 
         }
 
@@ -105,121 +250,5 @@ public class ShapeCalculator {
         scanner.close();
 
     }
-
-    static double circle() {
-        //Circle:
-        //P = 2 π r
-        //A = π r²
-        double result = 0;
-        double pi = Math.PI;
-        double r;
-        int calculation;
-
-        System.out.print("""
-                Circle:
-                
-                1. Perimeter
-                2. Area
-                
-                """);
-
-        System.out.print("Select parameter: ");
-        calculation = scanner.nextInt();
-
-        while (calculation != 1 && calculation != 2) {
-
-            System.out.print("""
-                Circle:
-                
-                1. Perimeter
-                2. Area
-                
-                """);
-
-            System.out.print("Select parameter: ");
-            calculation = scanner.nextInt();
-
-        }
-
-        System.out.print("Enter the radius of the circle: ");
-        r = scanner.nextDouble();
-
-        if (calculation == 1) {
-
-            result = 2 * pi * r;
-
-        } else {
-
-            result = pi * Math.pow(r, 2);
-
-        }
-
-        return result;
-
-    };
-
-    static double triangle() {
-
-        double result = 0;
-        double a;
-        double b;
-        double c;
-        int calculation;
-
-        System.out.print("""
-                Triangle:
-                
-                1. Perimeter
-                2. Area
-                
-                """);
-
-        System.out.print("Select parameter: ");
-        calculation = scanner.nextInt();
-
-        while (calculation != 1 && calculation != 2) {
-
-            System.out.print("""
-                Triangle:
-                
-                1. Perimeter
-                2. Area
-                
-                """);
-
-            System.out.print("Select parameter: ");
-            calculation = scanner.nextInt();
-
-        }
-
-        if (calculation == 1) {
-
-            System.out.print("Enter side a: ");
-            a = scanner.nextDouble();
-
-            System.out.print("Enter side b: ");
-            b = scanner.nextDouble();
-
-            System.out.print("Enter side c: ");
-            c = scanner.nextDouble();
-
-            result = a + b + c;
-
-        } else if (calculation == 2) {
-
-            System.out.print("Enter the base: ");
-            a = scanner.nextDouble();
-
-            System.out.print("Enter the height: ");
-            b = scanner.nextDouble();
-
-            result = 0.5 * a * b;
-
-        }
-
-        return result;
-
-    };
-
 
 }
