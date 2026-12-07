@@ -1,68 +1,3 @@
-//# 2. create a program that calculates the perimeter (only for 2d shapes), area (surface area for 3d shapes) or volume
-// (only for 3d shapes) of a specified shape based on the provided dimensions
-//# the result should be 0 for shapes that don't have the specified parameter and for shapes that aren't calculated by the code
-//
-//# consider these shapes
-//
-//# - triangle
-//# - circle
-//# - rectangle
-//# - square
-//# - pyramid
-//# - cone
-//# - sphere
-//# - rectangular prism
-//# - cube
-//# - cylinder
-//
-//# for squares and cubes you only need to specify a single dimension (width, length or height, choose one) for any specified parameter
-//
-//# EXAMPLE
-//
-//# Input:
-//        # ------
-//        # shape = "rectangular prism"
-//        # parameter = "volume"
-//        # dimensions = { "length": 13, "width": 9, "height": 5 }
-//
-//        # Expected Output:
-//        # ----------------
-//        # volume = 585
-
-
-
-
-
-
-
-//Square:
-//P = 4s
-//A = s²
-
-//pyramid:
-//SA = s² + 2sl
-//V = 1/3 s²h
-
-//Cone:
-//SA = πr(r + l)
-//V = 1/3 πr²h
-
-//sphere:
-//SA = 4πr²
-//V = 4/3 πr³
-
-//Rectangular prism:
-//SA = 2(lw + lh + wh)
-//V = lwh
-
-//Cube:
-//SA = 6s²
-//V = s²
-
-//Cylinder:
-//SA = 2πr(r + h)
-//V = πr²h
-
 import java.util.Scanner;
 
 public class ShapeCalculator {
@@ -72,7 +7,10 @@ public class ShapeCalculator {
         Scanner scanner = new Scanner(System.in);
         double result = 0;
         double pi = Math.PI;
-        double r;
+        double a;
+        double b;
+        double c;
+
         int shape;
         int calculation;
 
@@ -93,80 +31,83 @@ public class ShapeCalculator {
         System.out.print("Select an option: ");
         shape = scanner.nextInt();
 
-        if (shape == 1) {
+        while (shape != 1 & shape != 2 & shape != 3 & shape != 4 & shape != 5 & shape != 6 & shape != 7 & shape != 8 & shape != 9 & shape != 10) {
 
-            double a;
-            double b;
-            double c;
+            System.out.printf("""
+                1. Triangle
+                2. Circle
+                3. Rectangle
+                4. Square
+                5. Pyramid
+                6. Cone
+                7. Sphere
+                8. Rectangular prism
+                9. Cube
+                10. Cylinder
+                
+                """);
 
-            System.out.print("""
-                    Triangle:
-                    
-                    1. Perimeter
-                    2. Area
-                    
-                    """);
+            System.out.print("Select an option: ");
+            shape = scanner.nextInt();
 
-            System.out.print("Select parameter: ");
-            calculation = scanner.nextInt();
+        }
 
-            while (calculation != 1 && calculation != 2) {
+            if (shape == 1) {
 
                 System.out.print("""
-                    Triangle:
-                    
-                    1. Perimeter
-                    2. Area
-                    
-                    """);
+                        Triangle:
+                        
+                        1. Perimeter
+                        2. Area
+                        
+                        """);
 
                 System.out.print("Select parameter: ");
                 calculation = scanner.nextInt();
 
-            }
+                while (calculation != 1 && calculation != 2) {
 
-            if (calculation == 1) {
+                    System.out.print("""
+                        Triangle:
+                        
+                        1. Perimeter
+                        2. Area
+                        
+                        """);
 
-                System.out.print("Enter side a: ");
-                a = scanner.nextDouble();
+                    System.out.print("Select parameter: ");
+                    calculation = scanner.nextInt();
 
-                System.out.print("Enter side b: ");
-                b = scanner.nextDouble();
+                }
 
-                System.out.print("Enter side c: ");
-                c = scanner.nextDouble();
+                if (calculation == 1) {
 
-                result = a + b + c;
+                    System.out.print("Enter side a: ");
+                    a = scanner.nextDouble();
 
-            } else if (calculation == 2) {
+                    System.out.print("Enter side b: ");
+                    b = scanner.nextDouble();
 
-                System.out.print("Enter the base: ");
-                a = scanner.nextDouble();
+                    System.out.print("Enter side c: ");
+                    c = scanner.nextDouble();
 
-                System.out.print("Enter the height: ");
-                b = scanner.nextDouble();
+                    result = a + b + c;
+                    System.out.printf("%.2fcm", result);
 
-                result = 0.5 * a * b;
+                } else if (calculation == 2) {
 
-            }
+                    System.out.print("Enter the base: ");
+                    a = scanner.nextDouble();
 
-        } else if (shape == 2) {
-                //Circle:
-                //P = 2 π r
-                //A = π r²
+                    System.out.print("Enter the height: ");
+                    b = scanner.nextDouble();
 
-            System.out.print("""
-                    Circle:
-                    
-                    1. Perimeter
-                    2. Area
-                    
-                    """);
+                    result = 0.5 * a * b;
+                    System.out.printf("%.2fcm²", result);
 
-            System.out.print("Select parameter: ");
-            calculation = scanner.nextInt();
+                }
 
-            while (calculation != 1 && calculation != 2) {
+            } else if (shape == 2) {
 
                 System.out.print("""
                         Circle:
@@ -179,41 +120,37 @@ public class ShapeCalculator {
                 System.out.print("Select parameter: ");
                 calculation = scanner.nextInt();
 
-            }
+                while (calculation != 1 && calculation != 2) {
 
-            System.out.print("Enter the radius of the circle: ");
-            r = scanner.nextDouble();
+                    System.out.print("""
+                            Circle:
+                            
+                            1. Perimeter
+                            2. Area
+                            
+                            """);
 
-            if (calculation == 1) {
+                    System.out.print("Select parameter: ");
+                    calculation = scanner.nextInt();
 
-                result = 2 * pi * r;
+                }
 
-            } else {
+                System.out.print("Enter the radius of the circle: ");
+                a = scanner.nextDouble();
 
-                result = pi * Math.pow(r, 2);
+                if (calculation == 1) {
 
-            }
+                    result = 2 * pi * a;
+                    System.out.printf("%.2fcm", result);
 
-        } else if (shape == 3) {
+                } else {
 
-            //Rectangle:
-            //P = 2(l + w)
-            //A = l * w
-            double l;
-            double w;
+                    result = pi * Math.pow(a, 2);
+                    System.out.printf("%.2fcm²", result);
 
-            System.out.print("""
-                    Rectangle:
-                    
-                    1. Perimeter
-                    2. Area
-                    
-                    """);
+                }
 
-            System.out.print("Select parameter: ");
-            calculation = scanner.nextInt();
-
-            while (calculation != 1 && calculation != 2) {
+            } else if (shape == 3) {
 
                 System.out.print("""
                         Rectangle:
@@ -226,29 +163,379 @@ public class ShapeCalculator {
                 System.out.print("Select parameter: ");
                 calculation = scanner.nextInt();
 
-            }
+                while (calculation != 1 && calculation != 2) {
 
-            System.out.print("Enter the length of the rectangle: ");
-            l = scanner.nextDouble();
+                    System.out.print("""
+                            Rectangle:
+                            
+                            1. Perimeter
+                            2. Area
+                            
+                            """);
 
-            System.out.print("Enter the width of the rectangle: ");
-            w = scanner.nextDouble();
+                    System.out.print("Select parameter: ");
+                    calculation = scanner.nextInt();
 
-            if (calculation == 1) {
+                }
 
-                result = 2 * (l + w);
+                System.out.print("Enter the length of the rectangle: ");
+                a = scanner.nextDouble();
 
-            } else if (calculation == 2) {
+                System.out.print("Enter the width of the rectangle: ");
+                b = scanner.nextDouble();
 
-                result = l * w;
+                if (calculation == 1) {
+
+                    result = 2 * (a + b);
+                    System.out.printf("%.2fcm", result);
+
+                } else if (calculation == 2) {
+
+                    result = a * b;
+                    System.out.printf("%.2fcm²", result);
+
+                }
+
+            } else if (shape == 4) {
+
+                System.out.print("""
+                        Square:
+                        
+                        1. Perimeter
+                        2. Area
+                        
+                        """);
+
+                System.out.print("Select parameter: ");
+                calculation = scanner.nextInt();
+
+                while (calculation != 1 && calculation != 2) {
+
+                    System.out.print("""
+                            Square:
+                            
+                            1. Perimeter
+                            2. Area
+                            
+                            """);
+
+                    System.out.print("Select parameter: ");
+                    calculation = scanner.nextInt();
+
+                }
+
+                System.out.print("Enter a side of the square: ");
+                a = scanner.nextDouble();
+
+                if (calculation == 1) {
+
+                    result = 4 * a;
+                    System.out.printf("%.2fcm", result);
+
+                } else {
+
+                    result = Math.pow(a, 2);
+                    System.out.printf("%.2fcm²", result);
+
+                }
+
+            } else if (shape == 5) {
+
+                System.out.print("""
+                        Pyramid:
+                        
+                        1. Surface Area
+                        2. Volume
+                        
+                        """);
+
+                System.out.print("Select parameter: ");
+                calculation = scanner.nextInt();
+
+                while (calculation != 1 && calculation != 2) {
+
+                    System.out.print("""
+                            Pyramid:
+                            
+                            1. Surface Area
+                            2. Volume
+                            
+                            """);
+
+                    System.out.print("Select parameter: ");
+                    calculation = scanner.nextInt();
+
+                }
+
+                if (calculation == 1) {
+
+                    System.out.print("Enter a side of the pyramid: ");
+                    a = scanner.nextDouble();
+
+                    System.out.print("Enter a length of the pyramid: ");
+                    b = scanner.nextDouble();
+
+                    result = Math.pow(a, 2) + (2 * a * b);
+                    System.out.printf("%.2fcm²", result);
+
+                } else {
+
+                    System.out.print("Enter a side of the pyramid: ");
+                    a = scanner.nextDouble();
+                    System.out.print("Enter a height of the pyramid: ");
+                    c = scanner.nextDouble();
+
+                    result = (1 / 3) * Math.pow(a, 2) * c;
+                    System.out.printf("%.2fcm³", result);
+
+                }
+
+            } else if (shape == 6) {
+
+                System.out.print("""
+                        Cone:
+                        
+                        1. Surface Area
+                        2. Volume
+                        
+                        """);
+
+                System.out.print("Select parameter: ");
+                calculation = scanner.nextInt();
+
+                while (calculation != 1 && calculation != 2) {
+
+                    System.out.print("""
+                            Cone:
+                            
+                            1. Surface Area
+                            2. Volume
+                            
+                            """);
+
+                    System.out.print("Select parameter: ");
+                    calculation = scanner.nextInt();
+
+                }
+
+                if (calculation == 1) {
+
+                    System.out.print("Enter the radius of the cone: ");
+                    a = scanner.nextDouble();
+                    System.out.print("Enter the length of the cone: ");
+                    b = scanner.nextDouble();
+
+                    result = pi * a * (a + b);
+                    System.out.printf("%.2fcm²", result);
+
+                } else {
+
+                    System.out.print("Enter the radius of the cone: ");
+                    a = scanner.nextDouble();
+                    System.out.print("Enter the height of the cone: ");
+                    b = scanner.nextDouble();
+
+                    result = (1 / 3) * pi * Math.pow(a, 2) * b;
+                    System.out.printf("%.2fcm³", result);
+
+                }
+
+            } else if (shape == 7) {
+
+                System.out.print("""
+                        Sphere:
+                        
+                        1. Surface Area
+                        2. Volume
+                        
+                        """);
+
+                System.out.print("Select parameter: ");
+                calculation = scanner.nextInt();
+
+                while (calculation != 1 && calculation != 2) {
+
+                    System.out.print("""
+                            Sphere:
+                            
+                            1. Surface Area
+                            2. Volume
+                            
+                            """);
+
+                    System.out.print("Select parameter: ");
+                    calculation = scanner.nextInt();
+
+                }
+
+                if (calculation == 1) {
+
+                    System.out.print("Enter the radius of the sphere: ");
+                    a = scanner.nextDouble();
+
+                    result = 4 * pi * Math.pow(a, 2);
+                    System.out.printf("%.2fcm²", result);
+
+                } else {
+
+                    System.out.print("Enter the radius of the sphere: ");
+                    a = scanner.nextDouble();
+
+                    result = (4 / 3) * pi * Math.pow(a, 3);
+                    System.out.printf("%.2fcm³", result);
+
+                }
+
+            } else if (shape == 8) {
+
+                System.out.print("""
+                        Rectangular prism:
+                        
+                        1. Surface Area
+                        2. Volume
+                        
+                        """);
+
+                System.out.print("Select parameter: ");
+                calculation = scanner.nextInt();
+
+                while (calculation != 1 && calculation != 2) {
+
+                    System.out.print("""
+                            Rectangular prism:
+                            
+                            1. Surface Area
+                            2. Volume
+                            
+                            """);
+
+                    System.out.print("Select parameter: ");
+                    calculation = scanner.nextInt();
+
+                }
+
+                if (calculation == 1) {
+
+                    System.out.print("Enter the length of the rectangular prism: ");
+                    a = scanner.nextDouble();
+                    System.out.print("Enter the width of the rectangular prism: ");
+                    b = scanner.nextDouble();
+                    System.out.print("Enter the height of the rectangular prism: ");
+                    c = scanner.nextDouble();
+
+                    result = 2 * ((a * b) + (a * c) + (b * c));
+                    System.out.printf("%.2fcm²", result);
+
+                } else {
+
+                    System.out.print("Enter the length of the rectangular prism: ");
+                    a = scanner.nextDouble();
+                    System.out.print("Enter the width of the rectangular prism: ");
+                    b = scanner.nextDouble();
+                    System.out.print("Enter the height of the rectangular prism: ");
+                    c = scanner.nextDouble();
+
+                    result = a * b * c;
+                    System.out.printf("%.2fcm³", result);
+
+                }
+
+            } else if (shape == 9) {
+
+                System.out.print("""
+                        Cube:
+                        
+                        1. Surface Area
+                        2. Volume
+                        
+                        """);
+
+                System.out.print("Select parameter: ");
+                calculation = scanner.nextInt();
+
+                while (calculation != 1 && calculation != 2) {
+
+                    System.out.print("""
+                            Cube:
+                            
+                            1. Surface Area
+                            2. Volume
+                            
+                            """);
+
+                    System.out.print("Select parameter: ");
+                    calculation = scanner.nextInt();
+
+                }
+
+                System.out.print("Enter the side of the Cube: ");
+                a = scanner.nextDouble();
+
+                if (calculation == 1) {
+
+                    result = 6 * Math.pow(a, 2);
+                    System.out.printf("%.2fcm²", result);
+
+                } else {
+
+                    result = Math.pow(a, 2);
+                    System.out.printf("%.2fcm³", result);
+
+                }
+
+            } else {
+
+                System.out.print("""
+                        Cylinder:
+                        
+                        1. Surface Area
+                        2. Volume
+                        
+                        """);
+
+                System.out.print("Select parameter: ");
+                calculation = scanner.nextInt();
+
+                while (calculation != 1 && calculation != 2) {
+
+                    System.out.print("""
+                            Cylinder:
+                            
+                            1. Surface Area
+                            2. Volume
+                            
+                            """);
+
+                    System.out.print("Select parameter: ");
+                    calculation = scanner.nextInt();
+
+                }
+
+                if (calculation == 1) {
+
+                    System.out.print("Enter the radius of the cylinder: ");
+                    a = scanner.nextDouble();
+                    System.out.print("Enter the height of the cylinder: ");
+                    b = scanner.nextDouble();
+
+                    result = 2 * pi * a * (a + b);
+                    System.out.printf("%.2fcm²", result);
+
+                } else {
+
+                    System.out.print("Enter the radius of the cylinder: ");
+                    a = scanner.nextDouble();
+                    System.out.print("Enter the height of the cylinder: ");
+                    b = scanner.nextDouble();
+
+                    result = pi * Math.pow(a, 2) * b;
+                    System.out.printf("%.2fcm³", result );
+
+                }
 
             }
 
         }
 
-        System.out.println(result);
-        scanner.close();
-
-    }
 
 }
